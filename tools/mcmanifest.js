@@ -660,7 +660,7 @@ otadata, data, ota, , ${OTADATA_SIZE},`;
 		this.write("MANIFEST =");
 		for (var result in tool.manifests.already) {
 			this.write(" \\\n\t");
-			this.write(result);
+			this.write(this.escapePathSpaces(result));
 		}
 		this.line("");
 		this.line("");
