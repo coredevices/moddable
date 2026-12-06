@@ -76,7 +76,11 @@ void fxCreateMachinePlatform(txMachine* the)
 {
 	modMachineTaskInit(the);
 #ifdef mxDebug
-	the->debugNotifyTimer = modTimerAdd(100, 100, doDebugCommand, &the, sizeof(the));
+	// Poll for xsbug messages only when the app was launched for debugging:
+	// fxConnect never connects otherwise, and the 100 ms poll would wake every
+	// other JS app ten times a second for its whole life.
+	if (getModdableAppState(creationFlags) & kModdableCreationFlagDebug)
+		the->debugNotifyTimer = modTimerAdd(100, 100, doDebugCommand, &the, sizeof(the));
 	the->state = app_state_get_js_memory_api_context();
 #endif
 }
