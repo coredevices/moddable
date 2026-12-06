@@ -59,8 +59,17 @@ static void modTimerEventedExecute(void *);
 static void modTimersScheduleNext(void)
 {
 	ModdablePebbleAppState state = (ModdablePebbleAppState)app_state_get_js_memory_api_context();
-	state->eventedTimer = evented_timer_register_or_reschedule(state->eventedTimer,
-		(uint32_t)modTimersNext(), modTimerEventedExecute, C_NULL);
+	uint32_t next = (uint32_t)modTimersNext();
+
+	if ((EVENTED_TIMER_INVALID_ID != state->eventedTimer) && evented_timer_reschedule(state->eventedTimer, next))
+		return;
+
+	// Rescheduling fails when the timer has fired but its event hasn't reached
+	// this task yet. Cancel it so that event is dropped: otherwise it still runs
+	// modTimerEventedExecute, which registers a timer of its own next to this
+	// one, and the app keeps one more wake-up chain for the rest of its life.
+	evented_timer_cancel(state->eventedTimer);
+	state->eventedTimer = evented_timer_register(next, false, modTimerEventedExecute, C_NULL);
 }
 
 void modTimerEventedExecute(void *)
