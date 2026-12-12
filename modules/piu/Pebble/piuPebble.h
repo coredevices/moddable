@@ -21,15 +21,15 @@
  #include "piuAll.h"
 #include "mc.defines.h"
 
-#include <pebble/applib/graphics/bitblt.h>
-#include <pebble/applib/graphics/gcontext.h>
+#include <pbl/gdrw/bitblt.h>
+#include <pbl/gdrw/gcontext.h>
 #include <pebble/applib/graphics/gdraw_command_image.h>
-#include <pebble/applib/graphics/gdraw_command_private.h>
+#include <pbl/gdrw/gdraw_command_private.h>
 #include <pebble/applib/graphics/gdraw_command_sequence.h>
 #include <pebble/applib/graphics/gdraw_command_transforms.h>
 #include <pebble/applib/graphics/gtypes.h>
 #include <pebble/applib/graphics/graphics.h>
-#include <pebble/applib/graphics/graphics_line.h>
+#include <pbl/gdrw/graphics_line.h>
 
 #include <pebble/applib/ui/app_window_stack.h>
 #include <pebble/applib/ui/layer.h>

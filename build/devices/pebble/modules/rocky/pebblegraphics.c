@@ -22,7 +22,7 @@
 #include "mc.xs.h"      // for xsID_ values
 #include "builtinCommon.h"
 
-#include <pebble/applib/graphics/gcolor_definitions.h>
+#include <pbl/gdrw/gcolor_definitions.h>
 #include <pebble/applib/ui/layer.h>
 #include <pebble/applib/ui/window.h>
 #include <pebble/applib/ui/app_window_stack.h>

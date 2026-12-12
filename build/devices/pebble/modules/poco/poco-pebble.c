@@ -26,13 +26,13 @@
 #include "commodettoPoco.h"
 #include "commodettoPocoBlit.h"
 
-#include <pebble/applib/graphics/gcontext.h>
+#include <pbl/gdrw/gcontext.h>
 #include <pebble/applib/graphics/gdraw_command_image.h>
 #include <pebble/applib/graphics/gdraw_command_sequence.h>
 #include <pebble/applib/graphics/gdraw_command_transforms.h>
 #include <pebble/applib/graphics/gtypes.h>
 #include <pebble/applib/graphics/graphics.h>
-#include <pebble/applib/graphics/graphics_line.h>
+#include <pbl/gdrw/graphics_line.h>
 #include "util/trig.h"
 
 extern GContext *getPocoPebbleGContext(Poco poco);

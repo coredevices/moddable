@@ -23,7 +23,7 @@ eral Public License
 #include "xsHost.h"
 
 #include <pebble/applib/fonts/fonts.h>
-#include <pebble/applib/graphics/gcontext.h>
+#include <pbl/gdrw/gcontext.h>
 #include <pebble/applib/graphics/graphics.h>
 #include <pebble/applib/ui/app_window_stack.h>
 #include "applib/rockyjs/api/rocky_api_graphics_color.h"
