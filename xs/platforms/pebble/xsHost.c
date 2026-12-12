@@ -47,11 +47,11 @@
 
 #include <pbl/kernel/mutex.h>
 
-#include "applib/app_heap_util.h"
-#include "applib/app_logging.h"
+#include <pebble/applib/app_heap_util.h>
+#include <pebble/applib/app_logging.h>
 #include "pebble/services/evented_timer.h"
 #include "moddableAppState.h"
-#include "process_state/app_state/app_state.h"
+#include <pebble/process_state/app_state/app_state.h>
 
 #ifndef MODDEF_XS_MODS
 	#define MODDEF_XS_MODS	0
@@ -60,7 +60,7 @@
 #ifdef mxInstrument
 	#include "modTimer.h"
 	#include "modInstrumentation.h"
-	#include "applib/moddable/moddable.h"
+	#include <pebble/applib/moddable/moddable.h>
 
 	static void espInitInstrumentation(txMachine *the);
 	static void espSampleInstrumentation(modTimer timer, void *refcon, int refconSize);
@@ -564,7 +564,7 @@ int errno;
 int *__errno(void) { return &errno; };
 
 #include "piuAll.h"
-#include "applib/fonts/fonts.h"
+#include <pebble/applib/fonts/fonts.h>
 
 struct PebbleFontRecord {
 	const char		*family;

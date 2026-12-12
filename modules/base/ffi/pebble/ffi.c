@@ -25,12 +25,12 @@
 #include "xsffi.h"
 #include "moddableAppState.h"
 
-#include "applib/app_logging.h"
+#include <pebble/applib/app_logging.h>
 #include "logging/logging_private.h"
-#include "applib/app_malloc.h"
+#include <pebble/applib/app_malloc.h>
 #include "mcu/privilege.h"
-#include "process_state/app_state/app_state.h"
-#include "syscall/syscall_internal.h"
+#include <pebble/process_state/app_state/app_state.h>
+#include <pebble/syscall/syscall_internal.h>
 
 // xs.h provides fxPop()/fxPush() macros that shadow the functions in xsffi.c;
 // we need the function symbols for the gxAPI table entries.
