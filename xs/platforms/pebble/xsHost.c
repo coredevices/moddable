@@ -564,7 +564,7 @@ int errno;
 int *__errno(void) { return &errno; };
 
 #include "piuAll.h"
-#include <pebble/applib/fonts/fonts.h>
+#include <pebble/applib/graphics/fonts.h>
 
 struct PebbleFontRecord {
 	const char		*family;
