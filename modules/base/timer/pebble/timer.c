@@ -54,25 +54,24 @@ struct modTimerRecord {
 	char 				refcon[];
 };
 
-static void modTimerEventedExecute(void *);
+static void modTimerExecute(void *);
 
 static void modTimersScheduleNext(void)
 {
 	ModdablePebbleAppState state = (ModdablePebbleAppState)app_state_get_js_memory_api_context();
-	evented_timer_cancel(state->eventedTimer);
-	state->eventedTimer = evented_timer_register((uint32_t)modTimersNext(), false,
-		modTimerEventedExecute, C_NULL);
+	modAppTimerCancel(&state->eventedTimer);
+	state->eventedTimer = app_timer_register((uint32_t)modTimersNext(), modTimerExecute, C_NULL);
 }
 
-void modTimerEventedExecute(void *)
+void modTimerExecute(void *)
 {
-	// moddable_cleanup() can run (tearing down the JS context) while a stale
-	// evented-timer event is still queued for the app's error-dialog event loop.
+	// the cleanup in moddable_createMachine can run (tearing down the JS context) while a stale
+	// timer event is still queued for the app's error-dialog event loop.
 	// A NULL context means cleanup already happened, so drop the callback rather
 	// than dereferencing freed app state.
 	if (NULL == app_state_get_js_memory_api_context())
 		return;
-	setModdableAppState(eventedTimer, EVENTED_TIMER_INVALID_ID);
+	setModdableAppState(eventedTimer, NULL);
 	modTimersExecute();
 	modTimersScheduleNext();
 }
@@ -273,8 +272,7 @@ void modTimerRemove(modTimer timer)
 	if (state->timers)
 		modTimersScheduleNext();
 	else {
-		evented_timer_cancel(state->eventedTimer);
-		state->eventedTimer = EVENTED_TIMER_INVALID_ID;
+		modAppTimerCancel(&state->eventedTimer);
 	}
 }
 
@@ -292,6 +290,5 @@ void modTimerExit(void)
 		c_free(state->timers);
 		state->timers = next;
 	}
-	evented_timer_cancel(state->eventedTimer);
-	state->eventedTimer = EVENTED_TIMER_INVALID_ID;
+	modAppTimerCancel(&state->eventedTimer);
 }
