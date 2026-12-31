@@ -41,7 +41,7 @@ char** fxToStringHandle(txMachine* the, txSlot* slot) {
 	return &(slot->value.string);
 }
 
-txAPI gxAPI = {
+const txAPI gxAPI = {
 	fxThis,
 	fxArgc,
 	fxArgv,
